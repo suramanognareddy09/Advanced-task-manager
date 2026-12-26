@@ -1,0 +1,137 @@
+
+{% extends "base.html" %}
+{% block title %}Activity History | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="app-layout">
+
+    <!-- SAME SIDEBAR AS DASHBOARD -->
+    <aside class="sidebar">
+        <a href="{{ url_for('main.dashboard') }}" class="brand">
+            <span class="brand-icon small">T</span>
+            <span>TaskFlow</span>
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <a href="{{ url_for('main.dashboard') }}" class="nav-link">
+            ▦ Dashboard
+        </a>
+
+        <a href="{{ url_for('history.history') }}" class="nav-link active">
+            ◷ Activity History
+        </a>
+
+        <a href="{{ url_for('main.profile') }}" class="nav-link">
+            ⚙ Profile Settings
+        </a>
+
+        <div class="sidebar-bottom">
+            <button id="themeToggle" class="nav-link theme-button" type="button">
+                ☀ Light Mode
+            </button>
+
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="nav-link logout-button" type="submit">
+                    ↪ Logout
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR ACTIVITY</p>
+                <h1>Activity History</h1>
+                <p class="muted">
+                    Keep track of everything happening in your workspace.
+                </p>
+            </div>
+
+            <a href="{{ url_for('main.dashboard') }}" class="secondary-button">
+                ← Back to Dashboard
+            </a>
+        </header>
+
+        <section class="history-card">
+            <div class="panel-heading">
+                <div>
+                    <h2>Recent Activities</h2>
+                    <p class="muted">
+                        Your latest task updates and actions.
+                    </p>
+                </div>
+
+                <span class="history-count">
+                    {{ activities|length }} activities
+                </span>
+            </div>
+
+            {% if activities %}
+                <div class="activity-list">
+
+                    {% for activity in activities %}
+                        <article class="activity-item">
+
+                            <div class="activity-icon
+                                {% if activity.action == 'completed' %}
+                                    completed
+                                {% elif activity.action == 'deleted' %}
+                                    deleted
+                                {% endif %}">
+
+                                {% if activity.action == 'completed' %}
+                                    ✓
+                                {% elif activity.action == 'created' %}
+                                    +
+                                {% elif activity.action == 'updated' %}
+                                    ✎
+                                {% elif activity.action == 'deleted' %}
+                                    ×
+                                {% elif activity.action == 'reopened' %}
+                                    ↻
+                                {% else %}
+                                    •
+                                {% endif %}
+                            </div>
+
+                            <div class="activity-details">
+                                <h3>
+                                    {{ activity.action|capitalize }}:
+                                    {{ activity.task_title }}
+                                </h3>
+
+                                <p>{{ activity.details }}</p>
+
+                                <time>
+                                    {{ activity.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                                </time>
+                            </div>
+
+                        </article>
+                    {% endfor %}
+
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">◷</div>
+                    <h3>No activities yet</h3>
+                    <p>
+                        Your task creation, updates and completed activities
+                        will appear here.
+                    </p>
+                    <a href="{{ url_for('main.dashboard') }}"
+                       class="primary-button">
+                        Create Your First Task
+                    </a>
+                </div>
+            {% endif %}
+        </section>
+
+    </main>
+</div>
+{% endblock %}

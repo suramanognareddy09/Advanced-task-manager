@@ -1,0 +1,232 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | TaskFlow{% endblock %}
+
+{% block content %}
+
+<style>
+/* Login page layout */
+.login-page {
+    min-height: calc(100vh - 70px);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.15), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.13), transparent 35%);
+}
+
+/* Main login card */
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    background: linear-gradient(145deg, #211b3b, #17142b);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+    animation: loginAppear 0.7s ease;
+}
+
+@keyframes loginAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+.login-logo {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    margin: 0 auto 22px;
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    box-shadow: 0 8px 25px rgba(139,92,246,0.3);
+}
+
+.login-card h1 {
+    text-align: center;
+    color: #ffffff;
+    font-size: 30px;
+    margin: 0 0 10px;
+}
+
+.login-subtitle {
+    color: #aaa5c2;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+/* Form */
+.login-form {
+    width: 100%;
+}
+
+.login-field {
+    margin-bottom: 21px;
+}
+
+.login-field label {
+    display: block;
+    color: #e5e0f5;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.login-field input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid #45405e;
+    border-radius: 12px;
+    outline: none;
+    background: #302a49;
+    color: #ffffff;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.login-field input::placeholder {
+    color: #aaa5bc;
+}
+
+.login-field input:focus {
+    border-color: #a78bfa;
+    background: #383052;
+    box-shadow: 0 0 0 3px rgba(167,139,250,0.15);
+}
+
+/* Login button */
+.login-button {
+    width: 100%;
+    height: 53px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #8b5cf6, #d946ef, #ec4899);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(217,70,239,0.3);
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+/* Register link */
+.login-footer {
+    text-align: center;
+    margin-top: 27px;
+    color: #aaa5c2;
+    font-size: 14px;
+}
+
+.login-footer a {
+    color: #c4a7ff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    color: #f0abfc;
+    text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+    .login-card {
+        padding: 30px 23px;
+    }
+
+    .login-card h1 {
+        font-size: 25px;
+    }
+}
+</style>
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-logo">T</div>
+
+        <h1>Welcome Back!</h1>
+
+        <p class="login-subtitle">
+            Sign in to your TaskFlow account and get things done.
+        </p>
+
+        <form class="login-form"
+              method="POST"
+              action="{{ url_for('auth.login') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="login-field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="login-field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required>
+            </div>
+
+            <button type="submit" class="login-button">
+                Login to TaskFlow →
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            Don't have an account?
+            <a href="{{ url_for('auth.register') }}">
+                Create Account
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

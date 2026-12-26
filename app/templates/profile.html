@@ -1,0 +1,173 @@
+
+{% extends "base.html" %}
+{% block title %}Profile Settings | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="app-layout">
+
+    <!-- SAME SIDEBAR AS DASHBOARD -->
+    <aside class="sidebar">
+        <a href="{{ url_for('main.dashboard') }}" class="brand">
+            <span class="brand-icon small">T</span>
+            <span>TaskFlow</span>
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <a href="{{ url_for('main.dashboard') }}" class="nav-link">
+            ▦ Dashboard
+        </a>
+
+        <a href="{{ url_for('history.history') }}" class="nav-link">
+            ◷ Activity History
+        </a>
+
+        <a href="{{ url_for('main.profile') }}" class="nav-link active">
+            ⚙ Profile Settings
+        </a>
+
+        <div class="sidebar-bottom">
+            <button id="themeToggle" class="nav-link theme-button" type="button">
+                ☀ Light Mode
+            </button>
+
+            <form method="POST" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="nav-link logout-button" type="submit">
+                    ↪ Logout
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ACCOUNT MANAGEMENT</p>
+                <h1>Profile Settings</h1>
+                <p class="muted">
+                    Manage your account and security preferences.
+                </p>
+            </div>
+        </header>
+
+        <section class="profile-grid">
+
+            <!-- ACCOUNT INFORMATION -->
+            <article class="profile-card">
+
+                <div class="profile-avatar">
+                    {{ current_user.username[0]|upper }}
+                </div>
+
+                <h2>{{ current_user.username }}</h2>
+                <p>{{ current_user.email }}</p>
+
+                <span class="account-status">
+                    <span class="status-dot"></span>
+                    Active Account
+                </span>
+
+                <div class="profile-info">
+
+                    <div>
+                        <span>Username</span>
+                        <strong>{{ current_user.username }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Email Address</span>
+                        <strong>{{ current_user.email }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Member Since</span>
+                        <strong>
+                            {{ current_user.created_at.strftime('%d %b %Y') }}
+                        </strong>
+                    </div>
+
+                </div>
+            </article>
+
+            <!-- CHANGE PASSWORD -->
+            <article class="password-card">
+
+                <p class="eyebrow">ACCOUNT SECURITY</p>
+                <h2>Change Password</h2>
+
+                <p class="muted">
+                    Keep your account secure with a strong password.
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('main.profile') }}"
+                      class="profile-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <label for="current_password">
+                        Current Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="current_password"
+                        name="current_password"
+                        placeholder="Enter current password"
+                        autocomplete="current-password"
+                        required>
+
+                    <label for="new_password">
+                        New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="new_password"
+                        name="new_password"
+                        placeholder="Enter new password"
+                        minlength="10"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required>
+
+                    <p class="password-hint">
+                        At least 10 characters, including letters and numbers.
+                    </p>
+
+                    <label for="confirm_password">
+                        Confirm New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Confirm new password"
+                        minlength="10"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required>
+
+                    <button type="submit" class="primary-button">
+                        Update Password →
+                    </button>
+
+                </form>
+            </article>
+
+        </section>
+
+        <a href="{{ url_for('main.dashboard') }}"
+           class="return-link">
+            ← Return to Dashboard
+        </a>
+
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+{% block title %}Create Account | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            <span class="brand-icon">T</span>
+            <div>TaskFlow</div>
+        </div>
+
+        <h1>Create your account</h1>
+
+        <p>Start organizing your work with TaskFlow.</p>
+
+        <form method="POST" action="{{ url_for('auth.register') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="login-field">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a username"
+                    minlength="3"
+                    maxlength="40"
+                    pattern="[A-Za-z0-9_]+"
+                    autocomplete="username"
+                    required>
+            </div>
+
+            <div class="login-field">
+                <label for="email">Email address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    maxlength="120"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="login-field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="At least 10 characters"
+                    minlength="10"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required>
+                <small class="password-hint">
+                    Use 10–128 characters with at least one letter and one number.
+                </small>
+            </div>
+
+            <div class="login-field">
+                <label for="confirm_password">Confirm password</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Enter your password again"
+                    minlength="10"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+            <button type="submit" class="login-button">
+                Create Account →
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            Already registered?
+            <a href="{{ url_for('auth.login') }}">Login</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
